@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to reporter.json (gitignored) and fill in. Used to sign disclosure drafts. Can also be set via env: FUZZ_REPORTER_NAME / FUZZ_REPORTER_EMAIL / FUZZ_REPORTER_FROM.",
+  "name": "Your Name",
+  "email": "you@example.com",
+  "from": "you@example.com"
+}

@@ -1,0 +1,35 @@
+# --- Responsible-disclosure + privacy: NEVER publish live findings ---------
+# PoCs, root-cause writeups, patches, and draft emails (with personal contact
+# info) for bugs that may be unfixed / awaiting maintainer ack. The directory
+# skeleton is kept via .gitkeep; the contents are not tracked.
+inbox/*
+!inbox/.gitkeep
+drafts/*
+!drafts/.gitkeep
+archive/*
+!archive/.gitkeep
+logs/*
+!logs/.gitkeep
+rejected/
+
+# Generated dashboards (derived from real findings) + the knowledge DB
+WORKLIST.md
+YIELD.md
+DASHBOARD.md
+pipeline/kb.sqlite3
+pipeline/kb.sqlite3-wal
+pipeline/kb.sqlite3-shm
+
+# Operational config with personal / finding-specific content -> ship .example
+pipeline/reporter.json
+pipeline/targets.json
+
+# Per-target authorized web scope (may name internal hosts)
+pipeline/web_scope.allow
+
+# Superseded one-off that hardcodes a specific finding + personal contact
+stage_finding.py
+
+# Python
+**/__pycache__/
+*.pyc

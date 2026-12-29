@@ -1,0 +1,39 @@
+{
+  "_comment": "Config for the analysis stage (analyze.py). The overnight orchestrator stays LLM-free; this stage is run separately (by hand in a session, on the workstation, or on its own schedule). Backends are pluggable and HYBRID: external APIs work today (set the env vars), local models activate when the workstation is up (point base_url at your Ollama/llama.cpp/vLLM endpoint). Nothing here ever sends email or opens PRs -- it only enriches a staged finding and writes a confidence-scored draft for human review.",
+
+  "ensemble": {
+    "_comment": "proposer writes the first root-cause+patch; reviewers independently+adversarially critique it; judge reconciles into a verdict. Mix providers freely -- cross-vendor disagreement is the whole point.",
+    "proposer":  { "backend": "anthropic", "model": "claude-opus-5-5" },
+    "reviewers": [
+      { "backend": "anthropic", "model": "claude-sonnet-5-5" },
+      { "backend": "openai",    "model": "gpt-4o" },
+      { "backend": "local",     "model": "qwen2.5-coder:32b" }
+    ],
+    "judge":     { "backend": "anthropic", "model": "claude-opus-5-5" }
+  },
+
+  "backends": {
+    "anthropic": { "api_key_env": "ANTHROPIC_API_KEY", "base_url": "https://api.anthropic.com", "anthropic_version": "2023-06-01" },
+    "openai":    { "api_key_env": "OPENAI_API_KEY",    "base_url": "https://api.openai.com/v1" },
+    "local":     { "api_key_env": "LOCAL_LLM_API_KEY", "base_url": "http://localhost:11434/v1",
+                   "_note": "OpenAI-compatible endpoint. Ollama default shown. Key env is optional (Ollama needs none). Change model ids above to whatever you pull on the workstation." }
+  },
+
+  "gate": {
+    "_comment": "A finding is promoted to 'confirmed' only when ALL of these hold; otherwise it stays 'needs_human' (or 'reject' if the judge says it is noise).",
+    "min_reviewers_agree": 2,
+    "min_confidence": 0.70,
+    "min_repro_rate": 0.80,
+    "corruption_only": true
+  },
+
+  "limits": {
+    "minimize_time_budget_s": 120,
+    "minimize_max_tries": 3000,
+    "repro_runs": 5,
+    "max_pocs_analyzed": 12,
+    "model_timeout_s": 120,
+    "model_max_tokens": 2000,
+    "replay_timeout_s": 20
+  }
+}
